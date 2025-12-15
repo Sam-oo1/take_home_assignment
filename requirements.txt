@@ -1,0 +1,6 @@
+pandas                      
+lark                        
+numpy                       
+pydantic                    
+google-genai
+python-dotenv

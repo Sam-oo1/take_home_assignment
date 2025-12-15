@@ -1,0 +1,50 @@
+// 1. HIGH-LEVEL STRUCTURE
+
+start: entry_block exit_block?
+
+entry_block: "ENTRY:" logic_expr
+
+exit_block: "EXIT:" logic_expr
+
+// 2. LOGIC (AND / OR)
+
+?logic_expr: or_expr
+
+// A OR B
+or_expr: and_expr ("OR" and_expr)*
+
+// A AND B
+and_expr: atom ("AND" atom)*
+
+// Atom: brackets ( ) or a comparison
+atom: comparison 
+    | "(" logic_expr ")"
+
+// 3. COMPARISONS
+
+comparison: value COMP_OP value
+
+COMP_OP: ">" | "<" | ">=" | "<=" | "==" | "CROSSED_ABOVE" | "CROSSED_BELOW"
+
+// 4. VALUES
+
+?value: function    
+      | var         
+      | number      
+
+function: NAME "(" arguments ")"
+
+arguments: value ("," value)*
+
+var: NAME ("[" INT "]")?
+
+number: SIGNED_NUMBER
+
+// 5. BASIC DEFINITIONS
+
+NAME: /[a-zA-Z_][a-zA-Z0-9_]*/
+
+%import common.SIGNED_NUMBER
+%import common.INT
+%import common.WS
+%ignore WS
